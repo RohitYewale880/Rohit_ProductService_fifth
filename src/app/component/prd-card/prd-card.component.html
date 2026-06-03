@@ -1,0 +1,25 @@
+<div class="row" *ngIf="prddata.length > 0; else noproduct">
+    <div class="col-md-4 mt-3" *ngFor="let prd of prddata; trackBy : trackbyfun">
+        <mat-card class="p-card">
+            <mat-card-title>
+                <img src="{{prd.image}}" alt="">
+            </mat-card-title>
+            <mat-card-content class="p-3">
+                <h2 class="text-primary">{{prd.title}}</h2>
+                <p>{{prd.description}}</p>
+                <h3 class="text-success">{{prd.price}}$</h3>
+            </mat-card-content>
+            <mat-card-actions class="d-flex justify-content-between p-3">
+                <button 
+                (click)="onEdit(prd)"
+                mat-mini-fab color="primary"><mat-icon>edit</mat-icon></button>
+                <button 
+                (click)="onRemove(prd.id)"
+                mat-mini-fab color="warn"><mat-icon>delete</mat-icon></button>
+            </mat-card-actions>
+        </mat-card>
+    </div>
+</div>
+<ng-template #noproduct>
+    <p class="alert alert-info">No product is added yet!!</p>
+</ng-template>

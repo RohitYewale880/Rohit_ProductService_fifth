@@ -1,0 +1,37 @@
+<div class="row">
+    <div class="col-md-6 offset-3">
+        <mat-card>
+            <h1>{{isineditmode ? 'Update Product' : 'Add Product'}}</h1>
+            <form #prdform="ngForm" (ngSubmit)="addproduct()">
+                <div class="form-group">
+                    <label for="title" class="text-primary" ><strong>Title</strong></label>
+                    <input type="text" ngModel name="title" #title="ngModel" required class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="category" class="text-primary" ><strong>Category</strong></label>
+                    <input type="text" ngModel name="category" #category="ngModel" required class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="description" class="text-primary" ><strong>Description</strong></label>
+                    <input type="text" ngModel name="description" #description="ngModel" required class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="price" class="text-primary" ><strong>Price</strong></label>
+                    <input type="text" ngModel name="price" #price="ngModel" required class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="image" class="text-primary" ><strong>Image Url</strong></label>
+                    <input type="text" ngModel name="image" #image="ngModel" required class="form-control">
+                </div>
+
+                <button 
+                *ngIf="!isineditmode"
+                mat-raised-button color="primary" class="w-100">Add Product</button>
+                <button 
+                *ngIf="isineditmode"
+                (click)="Updateprd()"
+                mat-raised-button color="primary" class="w-100">Update Product</button>
+            </form>
+        </mat-card>
+    </div>
+</div>
